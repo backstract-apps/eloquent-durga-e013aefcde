@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: eloquent-durga-e013aefcde-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-e65ca8-coll-afcc1b4fd6894005a15c087aa71ae094/ # e.g. /infallible-naveen-... eloquent-durga-e013aefcde/
+  scaleTargetRef:
+    name: eloquent-durga-e013aefcde-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: eloquent-durga-e013aefcde-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
